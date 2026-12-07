@@ -442,7 +442,10 @@ class TypeTracker:
         """
         for row in iterator:
             for key, value in row.items():
-                tracker = self.trackers.setdefault(key, ValueTracker())
+                tracker = self.trackers.get(key)
+                if tracker is None:
+                    tracker = ValueTracker()
+                    self.trackers[key] = tracker
                 tracker.evaluate(value)
             yield row
 
